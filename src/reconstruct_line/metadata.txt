@@ -6,7 +6,7 @@ description=Reconstruct linear features from unordered points
 description[ru]=Реконструировать линейные объекты из неупорядоченных точек
 about=Reconstruct linear features from points. Points can be unordered (mixed) time-wise, only spatial location of points is considered. This is NOT a simple 'connect the dots as they are in the table' mechanism (for that – check Points2One plugin). Developed by NextGIS. Any feedback is welcome at https://nextgis.com/contact
 about[ru]=Модуль восстанавливает линейные объекты по точкам. Точки могут быть не упорядочены по времени: учитывается только их пространственное расположение. Для соединения точек в порядке записей в таблице используйте Points2One. Разработано компанией NextGIS. Отзывы можно отправить через https://nextgis.com/contact.
-version=0.8.0
+version=0.9.0
 author=NextGIS
 email=info@nextgis.com
 
@@ -24,6 +24,13 @@ video=https://www.youtube.com/watch?v=fw59AbimSPU
 video[ru]=https://www.youtube.com/watch?v=ezk8Jot6rCg
 
 changelog=
+    0.9.0
+        * Added Qt6 and QGIS 4 support
+        * Raised the minimum QGIS version to 3.32
+        * Fixed line reconstruction when all points share the same X or Y coordinate
+        * Updated the plugin icon, About dialog, and documentation links
+        * Fixed cleanup of menus, toolbar, and translations when disabling the plugin
+        * Modernized build and development tooling
     0.8.0
         * Fixed NumPy API errors
         * Updated the "About plugin" dialog
