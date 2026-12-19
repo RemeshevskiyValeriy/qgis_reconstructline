@@ -161,6 +161,9 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
+# Visual Studio Code
+/.vscode/
+
 # C++ objects and libs
 *.slo
 *.lo
@@ -219,6 +222,10 @@ compile_commands.json
 # PyQt
 ui_*.py
 resources.py
+resources_rc.py
+
+# Ruff
+.ruff_cache/
 
 # QGIS
 *.db

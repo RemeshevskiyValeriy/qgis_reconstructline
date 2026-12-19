@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 /***************************************************************************
  ReconstructLine
@@ -28,16 +27,15 @@ To do it we use 1-d Self Organising Map. It allows:
  ***************************************************************************/
 """
 
-from builtins import range
-from builtins import object
 import numpy as np
-from .tuner import Tuner
+
+from reconstruct_line.tuner import Tuner
 
 EPSILON = 0.00001  # A small number
 
 
-class SOM1d(object):
-    """1-d self organizing map for 2-dimmential inputs"""
+class SOM1d:
+    """1-d self organizing map for 2-dimensional inputs"""
 
     def __init__(self, data):
         assert len(data.shape) == 2
@@ -47,8 +45,9 @@ class SOM1d(object):
         self.x_avg = np.average(data[:, 0], axis=0)
         self.y_avg = np.average(data[:, 1], axis=0)
 
-        self.x_std = np.std(data[:, 0], axis=0)
-        self.y_std = np.std(data[:, 1], axis=0)
+        # Center a constant axis without dividing by zero.
+        self.x_scale = np.std(data[:, 0], axis=0) or 1.0
+        self.y_scale = np.std(data[:, 1], axis=0) or 1.0
 
         ratio = 4.0 / 3.0  # (Number of SOM unit) / (Number of points)
         self.w = np.zeros(int(data.shape[0] * ratio), dtype=complex)
@@ -58,15 +57,15 @@ class SOM1d(object):
         return self.w.shape[0]
 
     def _normalize(self):
-        self.z.real = (self.z.real - self.x_avg) / self.x_std
-        self.z.imag = (self.z.imag - self.y_avg) / self.y_std
+        self.z.real = (self.z.real - self.x_avg) / self.x_scale
+        self.z.imag = (self.z.imag - self.y_avg) / self.y_scale
 
     def _denormalyze(self):
-        self.z.real = self.x_std * self.z.real + self.x_avg
-        self.z.imag = self.y_std * self.z.imag + self.y_avg
+        self.z.real = self.x_scale * self.z.real + self.x_avg
+        self.z.imag = self.y_scale * self.z.imag + self.y_avg
 
-        self.w.real = self.x_std * self.w.real + self.x_avg
-        self.w.imag = self.y_std * self.w.imag + self.y_avg
+        self.w.real = self.x_scale * self.w.real + self.x_avg
+        self.w.imag = self.y_scale * self.w.imag + self.y_avg
 
     def _distances(self, point):
         """Return array of Euclidean distances between self.w and point"""
@@ -100,7 +99,7 @@ class SOM1d(object):
 
     def _train(self, rlen, lrate=0.99, sigma_init=5.0):
         sigma = sigma_init
-        for t in range(rlen):
+        for _ in range(rlen):
             sigma = sigma * lrate
             if sigma < EPSILON:
                 break
@@ -250,9 +249,8 @@ if __name__ == "__main__":
 
     som = SOM1d(data2)
     result = som.connect()
-    for l in result:
-        # fix_print_with_import
-        print("l", l)
+    for line in result:
+        print("l", line)  # noqa: T201 - example output when run as a script
     result = result[0]
 
     # ~ import matplotlib.pyplot as plt

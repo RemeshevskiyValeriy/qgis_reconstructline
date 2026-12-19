@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 """
 Construct minimum spanning tree using Prim's algorithm.
 """
